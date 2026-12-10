@@ -42,7 +42,7 @@ add_filter( 'plugin_row_meta', function ( array $links, string $file ): array {
 		return $links;
 	}
 
-	$links[] = '<a href="https://paysuite.tech/docs" target="_blank" rel="noopener">' . esc_html__( 'Documentação', 'paysuite-givewp' ) . '</a>';
+	$links[] = '<a href="https://github.com/LazaroMagaia/paysuite-givewp" target="_blank" rel="noopener">' . esc_html__( 'Documentação', 'paysuite-givewp' ) . '</a>';
 
 	return $links;
 }, 10, 2 );

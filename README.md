@@ -113,3 +113,4 @@ Depois de depurar, ponha `WP_DEBUG` a `false` e apague o `debug.log`.
 ## Licença
 
 GPL-2.0-or-later. Ver o ficheiro `LICENSE`.# paysuite-givewp
+# paysuite-givewp

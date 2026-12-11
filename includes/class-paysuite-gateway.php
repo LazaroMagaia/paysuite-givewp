@@ -73,8 +73,11 @@ class PaySuite_GiveWP_Gateway extends PaymentGateway {
 
 		$client = new PaySuite_GiveWP_Client( PaySuite_GiveWP_Settings::token() );
 
-		// O PaySuite só aceita referências alfanuméricas.
-		$reference = 'GIVE' . $donation->id;
+		// Referência única na conta PaySuite (só alfanumérica): id da doação + sufixo aleatório.
+		// O id sozinho repete-se entre sites e testes, e o PaySuite recusa referências repetidas.
+		$reference = 'GIVE' . $donation->id . 'X' . wp_generate_password( 8, false, false );
+
+		give_update_payment_meta( $donation->id, '_paysuite_reference', $reference );
 
 		// Recibo completo do GiveWP: fica guardado e o doador é levado para lá no regresso.
 		$success_url = ! empty( $gatewayData['successUrl'] ) ? $gatewayData['successUrl'] : give_get_success_page_uri();
@@ -123,6 +126,8 @@ class PaySuite_GiveWP_Gateway extends PaymentGateway {
 		$payment = $client->create_payment( $request );
 
 		if ( is_wp_error( $payment ) ) {
+			error_log( 'PaySuite pagamento falhou: ' . $payment->get_error_message() . ' | referencia=' . $reference );
+
 			throw new PaymentGatewayException( $payment->get_error_message() );
 		}
 
@@ -133,7 +138,7 @@ class PaySuite_GiveWP_Gateway extends PaymentGateway {
 		}
 
 		give_update_payment_meta( $donation->id, '_paysuite_payment_id', $payment['id'] ?? '' );
-		give_update_payment_meta( $donation->id, '_paysuite_reference', $reference );
+		give_insert_payment_note( $donation->id, 'PaySuite: pagamento criado (' . ( $payment['id'] ?? '' ) . '), referência ' . $reference . '.' );
 
 		$donation->status = DonationStatus::PROCESSING();
 		$donation->save();

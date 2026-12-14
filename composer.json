@@ -21,6 +21,6 @@
   "scripts": {
     "test": "phpunit",
     "phpcs:compat": "phpcs --standard=phpcs.xml.dist",
-    "phpcs:wpcs": "phpcs --standard=WordPress-Extra --extensions=php --ignore=vendor,tests,build ."
+    "phpcs:wpcs": "phpcs --standard=WordPress-Extra --extensions=php --ignore=vendor,tests,build ../../../../../Downloads/paysuite-givewp-ci"
   }
 }

@@ -27,14 +27,14 @@ class PaySuite_GiveWP_Settings {
 			),
 			array(
 				'id'   => 'paysuite_token',
-				'name' => esc_html__( 'Token da API', 'paysuite-givewp' ),
-				'desc' => esc_html__( 'Token de acesso obtido no painel do PaySuite.', 'paysuite-givewp' ),
+				'name' => esc_html__( 'API token', 'paysuite-givewp' ),
+				'desc' => esc_html__( 'Access token from your PaySuite dashboard.', 'paysuite-givewp' ),
 				'type' => 'api_key',
 			),
 			array(
 				'id'   => 'paysuite_webhook_secret',
-				'name' => esc_html__( 'Segredo do webhook', 'paysuite-givewp' ),
-				'desc' => esc_html__( 'Usado para validar a assinatura X-Signature dos webhooks.', 'paysuite-givewp' ),
+				'name' => esc_html__( 'Webhook secret', 'paysuite-givewp' ),
+				'desc' => esc_html__( 'Used to validate the X-Signature header of webhooks.', 'paysuite-givewp' ),
 				'type' => 'api_key',
 			),
 			array(

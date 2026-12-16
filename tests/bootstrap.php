@@ -62,6 +62,8 @@ function home_url( $path = '' ) { return 'https://example.test' . $path; }
 function wp_salt( $scheme = 'auth' ) { return 'test-salt'; }
 function wp_http_validate_url( $url ) { return (bool) filter_var( $url, FILTER_VALIDATE_URL ); }
 function add_action() {}
+function __( $text, $domain = '' ) { return $text; }
+function wp_schedule_single_event( $time, $hook, $args = array() ) { $GLOBALS['paysuite_events'][] = $args; }
 function register_rest_route() {}
 
 /** Simula wp_remote_request: o teste define $GLOBALS['paysuite_http'] = callable( url, args ). */

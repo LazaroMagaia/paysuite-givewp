@@ -1,10 +1,12 @@
 <?php
+use Give\Donations\Models\Amount;
 use Give\Donations\Models\Donation;
 use Give\Donations\ValueObjects\DonationStatus;
 use PHPUnit\Framework\TestCase;
 
 require_once PAYSUITE_GIVEWP_DIR . 'includes/class-paysuite-settings.php';
 require_once PAYSUITE_GIVEWP_DIR . 'includes/class-paysuite-webhook.php';
+require_once PAYSUITE_GIVEWP_DIR . 'includes/class-paysuite-payments.php';
 
 class WebhookTest extends TestCase {
 
@@ -21,6 +23,7 @@ class WebhookTest extends TestCase {
 	private function donation( string $status = 'processing' ): Donation {
 		$d         = new Donation();
 		$d->id     = 12;
+		$d->amount = new Amount();
 		$d->status = new DonationStatus( $status );
 		Donation::$items[12] = $d;
 		return $d;
@@ -33,7 +36,7 @@ class WebhookTest extends TestCase {
 	}
 
 	private function event( string $event, string $ref = self::REF ): array {
-		return array( 'event' => $event, 'data' => array( 'id' => 'pay_1', 'reference' => $ref ) );
+		return array( 'event' => $event, 'data' => array( 'id' => 'pay_1', 'amount' => 100.5, 'reference' => $ref ) );
 	}
 
 	public function test_sem_segredo_configurado_devolve_500(): void {
@@ -125,5 +128,27 @@ class WebhookTest extends TestCase {
 			'https://example.test/wp-json/paysuite-givewp/v1/webhook',
 			PaySuite_GiveWP_Webhook::callback_url()
 		);
+	}
+
+	public function test_valor_diferente_nao_conclui_doacao(): void {
+		$d       = $this->donation();
+		$payload = $this->event( 'payment.success' );
+
+		$payload['data']['amount'] = 1;
+		$this->send( $payload );
+		$this->assertFalse( $d->status->isComplete() );
+	}
+
+	public function test_moeda_diferente_nao_conclui_doacao(): void {
+		$d         = $this->donation();
+		$d->amount = new Amount( '100.50', 'USD' );
+		$this->send( $this->event( 'payment.success' ) );
+		$this->assertFalse( $d->status->isComplete() );
+	}
+
+	public function test_doacao_reembolsada_nao_volta_a_concluida(): void {
+		$d = $this->donation( 'refunded' );
+		$this->send( $this->event( 'payment.success' ) );
+		$this->assertSame( 0, $d->saves );
 	}
 }

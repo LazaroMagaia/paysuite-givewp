@@ -8,6 +8,7 @@ use Give\Framework\PaymentGateways\Exceptions\PaymentGatewayException;
 use Give\Framework\PaymentGateways\PaymentGateway;
 
 require_once PAYSUITE_GIVEWP_DIR . 'includes/class-paysuite-client.php';
+require_once PAYSUITE_GIVEWP_DIR . 'includes/class-paysuite-payments.php';
 
 class PaySuite_GiveWP_Gateway extends PaymentGateway {
 
@@ -28,7 +29,7 @@ class PaySuite_GiveWP_Gateway extends PaymentGateway {
 	}
 
 	public function getLegacyFormFieldMarkup( int $formId, array $args ): string {
-		return '<p>' . esc_html__( 'Vai ser redirecionado para o PaySuite para concluir o pagamento.', 'paysuite-givewp' ) . '</p>';
+		return '<p>' . esc_html__( 'You will be redirected to PaySuite to complete the payment.', 'paysuite-givewp' ) . '</p>';
 	}
 
 	public function enqueueScript( int $formId ): void {
@@ -36,8 +37,13 @@ class PaySuite_GiveWP_Gateway extends PaymentGateway {
 			'paysuite-givewp-gateway',
 			plugin_dir_url( __DIR__ ) . 'assets/js/gateway.js',
 			array( 'wp-element' ),
-			'0.0.1',
+			PAYSUITE_GIVEWP_VERSION,
 			true
+		);
+		wp_localize_script(
+			'paysuite-givewp-gateway',
+			'paysuiteGiveWP',
+			array( 'message' => __( 'You will be redirected to PaySuite to complete the payment.', 'paysuite-givewp' ) )
 		);
 	}
 
@@ -58,9 +64,8 @@ class PaySuite_GiveWP_Gateway extends PaymentGateway {
 		} catch ( \Throwable $e ) {
 			error_log( 'PaySuite erro: ' . $e->getMessage() . ' em ' . $e->getFile() . ':' . $e->getLine() );
 
-			throw new PaymentGatewayException(
-				'Erro PaySuite: ' . $e->getMessage() . ' (' . basename( $e->getFile() ) . ':' . $e->getLine() . ')'
-			);
+			// O detalhe fica no log; o doador não vê ficheiros nem linhas.
+			throw new PaymentGatewayException( __( 'PaySuite could not start the payment. Please try again.', 'paysuite-givewp' ) );
 		}
 	}
 
@@ -68,7 +73,8 @@ class PaySuite_GiveWP_Gateway extends PaymentGateway {
 		$currency = $donation->amount->getCurrency()->getCode();
 
 		if ( 'MZN' !== $currency ) {
-			throw new PaymentGatewayException( 'O PaySuite só aceita doações em MZN. Moeda do formulário: ' . $currency );
+			/* translators: %s: currency code of the form. */
+			throw new PaymentGatewayException( sprintf( __( 'PaySuite only accepts donations in MZN. Form currency: %s', 'paysuite-givewp' ), $currency ) );
 		}
 
 		$client = new PaySuite_GiveWP_Client( PaySuite_GiveWP_Settings::token() );
@@ -94,10 +100,10 @@ class PaySuite_GiveWP_Gateway extends PaymentGateway {
 		$request = array(
 			'amount'       => $donation->amount->formatToDecimal(),
 			'reference'    => $reference,
-			'description'  => sprintf( 'Doação #%d', $donation->id ),
+			'description'  => sprintf( __( 'Donation #%d', 'paysuite-givewp' ), $donation->id ),
 			// O PaySuite devolve erro 500 com o URL longo do GiveWP; enviamos um curto e sem query string.
 			'return_url'   => PaySuite_GiveWP_Webhook::return_url( (int) $donation->id ),
-			'callback_url' => PaySuite_GiveWP_Webhook::callback_url(),
+			'webhook_url'  => PaySuite_GiveWP_Webhook::callback_url(),
 		);
 
 		// Contacto do doador: usa o existente (por email) ou cria um novo.
@@ -111,7 +117,7 @@ class PaySuite_GiveWP_Gateway extends PaymentGateway {
 		}
 
 		$contact_id = $client->get_or_create_contact(
-			'' !== $name ? $name : 'Doador',
+			'' !== $name ? $name : __( 'Donor', 'paysuite-givewp' ),
 			(string) $donation->email,
 			$phone
 		);
@@ -134,20 +140,23 @@ class PaySuite_GiveWP_Gateway extends PaymentGateway {
 		$checkout_url = $payment['checkout_url'] ?? '';
 
 		if ( '' === $checkout_url ) {
-			throw new PaymentGatewayException( 'O PaySuite não devolveu o link de checkout.' );
+			throw new PaymentGatewayException( __( 'PaySuite did not return a checkout link.', 'paysuite-givewp' ) );
 		}
 
 		give_update_payment_meta( $donation->id, '_paysuite_payment_id', $payment['id'] ?? '' );
-		give_insert_payment_note( $donation->id, 'PaySuite: pagamento criado (' . ( $payment['id'] ?? '' ) . '), referência ' . $reference . '.' );
+		/* translators: 1: PaySuite payment ID, 2: payment reference. */
+		give_insert_payment_note( $donation->id, sprintf( __( 'PaySuite: payment created (%1$s), reference %2$s.', 'paysuite-givewp' ), $payment['id'] ?? '', $reference ) );
 
 		$donation->status = DonationStatus::PROCESSING();
 		$donation->save();
+
+		PaySuite_GiveWP_Payments::schedule_check( (int) $donation->id );
 
 		return new RedirectOffsite( $checkout_url );
 	}
 
 	public function refundDonation( Donation $donation ) {
-		throw new PaymentGatewayException( 'Reembolsos ainda não são suportados.' );
+		throw new PaymentGatewayException( __( 'Refunds are not supported yet.', 'paysuite-givewp' ) );
 	}
 
 	/**

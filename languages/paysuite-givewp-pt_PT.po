@@ -1,0 +1,153 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PaySuite for GiveWP package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PaySuite for GiveWP 1.2.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 11:40+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: pt_PT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: paysuite-givewp.php:52
+msgid "PaySuite for GiveWP requires GiveWP to be installed and active."
+msgstr "O PaySuite for GiveWP precisa do GiveWP instalado e activo."
+
+#: paysuite-givewp.php:84
+msgid "Settings"
+msgstr "Definições"
+
+#: includes/class-paysuite-client.php:100
+msgid "PaySuite API token is not configured."
+msgstr "Token da API do PaySuite não configurado."
+
+#. translators: %d: HTTP status code.
+#: includes/class-paysuite-client.php:134
+#, php-format
+msgid "Invalid response from PaySuite (HTTP %d)."
+msgstr "Resposta inválida do PaySuite (HTTP %d)."
+
+#. translators: %d: HTTP status code.
+#: includes/class-paysuite-client.php:142
+#, php-format
+msgid "Unknown error (HTTP %d)."
+msgstr "Erro desconhecido (HTTP %d)."
+
+#: includes/class-paysuite-gateway.php:32
+#: includes/class-paysuite-gateway.php:46
+msgid "You will be redirected to PaySuite to complete the payment."
+msgstr "Vai ser redireccionado para o PaySuite para concluir o pagamento."
+
+#: includes/class-paysuite-gateway.php:68
+msgid "PaySuite could not start the payment. Please try again."
+msgstr "O PaySuite não conseguiu iniciar o pagamento. Tente novamente."
+
+#. translators: %s: currency code of the form.
+#: includes/class-paysuite-gateway.php:77
+#, php-format
+msgid "PaySuite only accepts donations in MZN. Form currency: %s"
+msgstr "O PaySuite só aceita donativos em MZN. Moeda do formulário: %s"
+
+#: includes/class-paysuite-gateway.php:103
+#, php-format
+msgid "Donation #%d"
+msgstr "Donativo #%d"
+
+#: includes/class-paysuite-gateway.php:120
+msgid "Donor"
+msgstr "Doador"
+
+#: includes/class-paysuite-gateway.php:143
+msgid "PaySuite did not return a checkout link."
+msgstr "O PaySuite não devolveu o link de checkout."
+
+#. translators: 1: PaySuite payment ID, 2: payment reference.
+#: includes/class-paysuite-gateway.php:148
+#, php-format
+msgid "PaySuite: payment created (%1$s), reference %2$s."
+msgstr "PaySuite: pagamento criado (%1$s), referência %2$s."
+
+#: includes/class-paysuite-gateway.php:159
+msgid "Refunds are not supported yet."
+msgstr "Os reembolsos ainda não são suportados."
+
+#. translators: %s: PaySuite payment ID.
+#: includes/class-paysuite-payments.php:63
+#, php-format
+msgid "PaySuite: payment confirmed (%s)."
+msgstr "PaySuite: pagamento confirmado (%s)."
+
+#. translators: %s: PaySuite payment ID.
+#: includes/class-paysuite-payments.php:77
+#, php-format
+msgid "PaySuite: payment failed (%s)."
+msgstr "PaySuite: o pagamento falhou (%s)."
+
+#. translators: %s: PaySuite payment ID.
+#: includes/class-paysuite-payments.php:81
+#, php-format
+msgid "PaySuite: payment cancelled or expired (%s)."
+msgstr "PaySuite: pagamento cancelado ou expirado (%s)."
+
+#. translators: %s: PaySuite payment ID.
+#: includes/class-paysuite-payments.php:85
+#, php-format
+msgid "PaySuite: payment not confirmed in time (%s)."
+msgstr "PaySuite: pagamento não confirmado a tempo (%s)."
+
+#: includes/class-paysuite-payments.php:132
+#: includes/class-paysuite-webhook.php:132
+msgid ""
+"PaySuite: amount or currency mismatch. Donation not completed; please review."
+msgstr ""
+
+#: includes/class-paysuite-settings.php:30
+msgid "API token"
+msgstr "Token da API"
+
+#: includes/class-paysuite-settings.php:31
+msgid "Access token from your PaySuite dashboard."
+msgstr "Token de acesso obtido no painel do PaySuite."
+
+#: includes/class-paysuite-settings.php:36
+msgid "Webhook secret"
+msgstr "Segredo do webhook"
+
+#: includes/class-paysuite-settings.php:37
+msgid "Used to validate the X-Signature header of webhooks."
+msgstr "Usado para validar a assinatura X-Signature dos webhooks."
+
+#: includes/class-paysuite-webhook.php:86
+msgid "Webhook secret not configured."
+msgstr "Segredo do webhook não configurado."
+
+#: includes/class-paysuite-webhook.php:95
+msgid "Invalid signature."
+msgstr "Assinatura inválida."
+
+#: includes/class-paysuite-webhook.php:101
+msgid "Invalid payload."
+msgstr "Payload inválido."
+
+#: includes/class-paysuite-webhook.php:112
+msgid "Unknown reference."
+msgstr "Referência desconhecida."
+
+#: includes/class-paysuite-webhook.php:118
+msgid "Donation not found."
+msgstr "Donativo não encontrado."
+
+#: includes/class-paysuite-webhook.php:125
+msgid "Reference does not match."
+msgstr "A referência não corresponde."
+
+#: includes/class-paysuite-webhook.php:133
+msgid "Amount or currency mismatch."
+msgstr "Valor ou moeda não correspondem."

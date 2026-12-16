@@ -11,13 +11,26 @@ class DonationStatus {
 	public static function __callStatic( $name, $args ) { return new self( strtolower( $name ) ); }
 	public function isComplete(): bool { return 'complete' === $this->value; }
 	public function isFailed(): bool { return 'failed' === $this->value; }
+	public function isPending(): bool { return 'pending' === $this->value; }
+	public function isProcessing(): bool { return 'processing' === $this->value; }
+	public function isRefunded(): bool { return 'refunded' === $this->value; }
 }
 
 namespace Give\Donations\Models;
 
 use Give\Donations\ValueObjects\DonationStatus;
 
+class Amount {
+	private $value;
+	private $currency;
+	public function __construct( string $value = '100.50', string $currency = 'MZN' ) { $this->value = $value; $this->currency = $currency; }
+	public function formatToDecimal() { return $this->value; }
+	public function getCurrency() { return $this; }
+	public function getCode() { return $this->currency; }
+}
+
 class Donation {
+	public $amount;
 	public static $items = array();
 	public $id;
 	public $gatewayId = 'paysuite';

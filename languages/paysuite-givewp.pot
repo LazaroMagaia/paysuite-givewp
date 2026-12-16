@@ -1,0 +1,154 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PaySuite for GiveWP package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PaySuite for GiveWP 1.2.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 11:40+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: paysuite-givewp.php:52
+msgid "PaySuite for GiveWP requires GiveWP to be installed and active."
+msgstr ""
+
+#: paysuite-givewp.php:84
+msgid "Settings"
+msgstr ""
+
+#: includes/class-paysuite-client.php:100
+msgid "PaySuite API token is not configured."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/class-paysuite-client.php:134
+#, php-format
+msgid "Invalid response from PaySuite (HTTP %d)."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/class-paysuite-client.php:142
+#, php-format
+msgid "Unknown error (HTTP %d)."
+msgstr ""
+
+#: includes/class-paysuite-gateway.php:32
+#: includes/class-paysuite-gateway.php:46
+msgid "You will be redirected to PaySuite to complete the payment."
+msgstr ""
+
+#: includes/class-paysuite-gateway.php:68
+msgid "PaySuite could not start the payment. Please try again."
+msgstr ""
+
+#. translators: %s: currency code of the form.
+#: includes/class-paysuite-gateway.php:77
+#, php-format
+msgid "PaySuite only accepts donations in MZN. Form currency: %s"
+msgstr ""
+
+#: includes/class-paysuite-gateway.php:103
+#, php-format
+msgid "Donation #%d"
+msgstr ""
+
+#: includes/class-paysuite-gateway.php:120
+msgid "Donor"
+msgstr ""
+
+#: includes/class-paysuite-gateway.php:143
+msgid "PaySuite did not return a checkout link."
+msgstr ""
+
+#. translators: 1: PaySuite payment ID, 2: payment reference.
+#: includes/class-paysuite-gateway.php:148
+#, php-format
+msgid "PaySuite: payment created (%1$s), reference %2$s."
+msgstr ""
+
+#: includes/class-paysuite-gateway.php:159
+msgid "Refunds are not supported yet."
+msgstr ""
+
+#. translators: %s: PaySuite payment ID.
+#: includes/class-paysuite-payments.php:63
+#, php-format
+msgid "PaySuite: payment confirmed (%s)."
+msgstr ""
+
+#. translators: %s: PaySuite payment ID.
+#: includes/class-paysuite-payments.php:77
+#, php-format
+msgid "PaySuite: payment failed (%s)."
+msgstr ""
+
+#. translators: %s: PaySuite payment ID.
+#: includes/class-paysuite-payments.php:81
+#, php-format
+msgid "PaySuite: payment cancelled or expired (%s)."
+msgstr ""
+
+#. translators: %s: PaySuite payment ID.
+#: includes/class-paysuite-payments.php:85
+#, php-format
+msgid "PaySuite: payment not confirmed in time (%s)."
+msgstr ""
+
+#: includes/class-paysuite-payments.php:132
+#: includes/class-paysuite-webhook.php:132
+msgid ""
+"PaySuite: amount or currency mismatch. Donation not completed; please review."
+msgstr ""
+
+#: includes/class-paysuite-settings.php:30
+msgid "API token"
+msgstr ""
+
+#: includes/class-paysuite-settings.php:31
+msgid "Access token from your PaySuite dashboard."
+msgstr ""
+
+#: includes/class-paysuite-settings.php:36
+msgid "Webhook secret"
+msgstr ""
+
+#: includes/class-paysuite-settings.php:37
+msgid "Used to validate the X-Signature header of webhooks."
+msgstr ""
+
+#: includes/class-paysuite-webhook.php:86
+msgid "Webhook secret not configured."
+msgstr ""
+
+#: includes/class-paysuite-webhook.php:95
+msgid "Invalid signature."
+msgstr ""
+
+#: includes/class-paysuite-webhook.php:101
+msgid "Invalid payload."
+msgstr ""
+
+#: includes/class-paysuite-webhook.php:112
+msgid "Unknown reference."
+msgstr ""
+
+#: includes/class-paysuite-webhook.php:118
+msgid "Donation not found."
+msgstr ""
+
+#: includes/class-paysuite-webhook.php:125
+msgid "Reference does not match."
+msgstr ""
+
+#: includes/class-paysuite-webhook.php:133
+msgid "Amount or currency mismatch."
+msgstr ""

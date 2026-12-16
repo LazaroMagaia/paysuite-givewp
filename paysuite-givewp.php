@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       PaySuite for GiveWP
  * Plugin URI:        https://github.com/LazaroMagaia/paysuite-givewp
- * Description:       Aceite doações no GiveWP através do PaySuite (M-Pesa, e-Mola, Mkesh, cartão e referência).
- * Version:           1.1.0
+ * Description:       Accept GiveWP donations through PaySuite (M-Pesa, e-Mola, Mkesh, card and reference).
+ * Version:           1.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Requires Plugins:  give
@@ -16,12 +16,27 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PAYSUITE_GIVEWP_VERSION', '1.1.0' );
+define( 'PAYSUITE_GIVEWP_VERSION', '1.2.0' );
 define( 'PAYSUITE_GIVEWP_FILE', __FILE__ );
 define( 'PAYSUITE_GIVEWP_DIR', plugin_dir_path( __FILE__ ) );
 
 require_once PAYSUITE_GIVEWP_DIR . 'includes/class-paysuite-settings.php';
 require_once PAYSUITE_GIVEWP_DIR . 'includes/class-paysuite-webhook.php';
+require_once PAYSUITE_GIVEWP_DIR . 'includes/class-paysuite-payments.php';
+
+add_action(
+	'init',
+	function () {
+		load_plugin_textdomain( 'paysuite-givewp', false, dirname( plugin_basename( PAYSUITE_GIVEWP_FILE ) ) . '/languages' );
+	}
+);
+
+register_deactivation_hook(
+	__FILE__,
+	function () {
+		wp_unschedule_hook( PaySuite_GiveWP_Payments::CHECK_HOOK );
+	}
+);
 
 /**
  * Arranque: só funciona se o GiveWP estiver ativo.
@@ -34,7 +49,7 @@ add_action(
 				'admin_notices',
 				function () {
 					echo '<div class="notice notice-error"><p>'
-						. esc_html__( 'PaySuite for GiveWP precisa do GiveWP instalado e ativo.', 'paysuite-givewp' )
+						. esc_html__( 'PaySuite for GiveWP requires GiveWP to be installed and active.', 'paysuite-givewp' )
 						. '</p></div>';
 				}
 			);
@@ -43,6 +58,7 @@ add_action(
 
 		PaySuite_GiveWP_Settings::init();
 		PaySuite_GiveWP_Webhook::init();
+		PaySuite_GiveWP_Payments::init();
 	},
 	20
 );
@@ -65,7 +81,7 @@ add_filter(
 	'plugin_action_links_' . plugin_basename( __FILE__ ),
 	function ( array $links ): array {
 		$url = admin_url( 'edit.php?post_type=give_forms&page=give-settings&tab=gateways&section=paysuite' );
-		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Definições', 'paysuite-givewp' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'paysuite-givewp' ) . '</a>' );
 		return $links;
 	}
 );

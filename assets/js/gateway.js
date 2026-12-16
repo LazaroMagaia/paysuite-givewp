@@ -8,7 +8,7 @@
 			return el(
 				'p',
 				null,
-				'Vai ser redirecionado para o PaySuite para concluir o pagamento.'
+				window.paysuiteGiveWP.message
 			);
 		},
 	};

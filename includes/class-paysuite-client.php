@@ -97,7 +97,7 @@ class PaySuite_GiveWP_Client {
 
 	private function request( string $method, string $path, array $body = array() ) {
 		if ( '' === $this->token ) {
-			return new WP_Error( 'paysuite_no_token', 'Token do PaySuite não configurado.' );
+			return new WP_Error( 'paysuite_no_token', __( 'PaySuite API token is not configured.', 'paysuite-givewp' ) );
 		}
 
 		$args = array(
@@ -125,18 +125,21 @@ class PaySuite_GiveWP_Client {
 		$json     = json_decode( $raw_body, true );
 
 		if ( $code < 200 || $code >= 300 ) {
-			error_log( 'PaySuite API ' . $method . ' ' . $path . ' -> HTTP ' . $code . ' | pedido: ' . wp_json_encode( $body ) . ' | resposta: ' . substr( $raw_body, 0, 500 ) );
+			// Sem corpo do pedido nem da resposta: contêm dados pessoais do doador.
+			error_log( 'PaySuite API ' . $method . ' ' . strtok( $path, '?' ) . ' -> HTTP ' . $code );
 		}
 
 		if ( ! is_array( $json ) ) {
-			return new WP_Error( 'paysuite_bad_response', 'Resposta inválida do PaySuite (HTTP ' . $code . ').' );
+			/* translators: %d: HTTP status code. */
+			return new WP_Error( 'paysuite_bad_response', sprintf( __( 'Invalid response from PaySuite (HTTP %d).', 'paysuite-givewp' ), $code ) );
 		}
 
 		// O PaySuite distingue o estado do pedido (envelope "status") do estado do pagamento.
 		$ok = $code >= 200 && $code < 300 && ( $json['status'] ?? '' ) !== 'error';
 
 		if ( ! $ok ) {
-			$message = $json['message'] ?? 'Erro desconhecido (HTTP ' . $code . ').';
+			/* translators: %d: HTTP status code. */
+			$message = $json['message'] ?? sprintf( __( 'Unknown error (HTTP %d).', 'paysuite-givewp' ), $code );
 			return new WP_Error( 'paysuite_api_error', $message, $json );
 		}
 
